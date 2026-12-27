@@ -1,11 +1,17 @@
 {
   "name": "closetmap-backend",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "description": "Backend for Clothes Inventory & Bag Tracking App",
   "main": "server.js",
+  "bin": {
+    "closetmap-backend": "./server.js"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js"
+  },
+  "engines": {
+    "node": "26.13.0"
   },
   "dependencies": {
     "bwip-js": "^4.1.1",
@@ -14,7 +20,7 @@
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
     "firebase-admin": "^13.10.0",
-    "mongoose": "^8.0.0",
+    "mongoose": "^9.13.6",
     "multer": "^1.4.5-lts.1",
     "multer-storage-cloudinary": "^2.2.1",
     "pdfkit": "^0.14.0",
@@ -31,7 +37,9 @@
     "http-proxy-agent": "7.0.2",
     "braces": "3.0.3",
     "validator": "13.15.22",
-    "minimatch": "10.2.3",
+    "nodemon": {
+      "minimatch": "^11.0.27"
+    },
     "@google-cloud/storage": {
       "uuid": "^11.1.1"
     },
@@ -44,5 +52,11 @@
     "teeny-request": {
       "uuid": "^11.1.1"
     }
+  },
+  "allowScripts": {
+    "@firebase/util": false,
+    "@scarf/scarf": false,
+    "protobufjs": false,
+    "fsevents": false
   }
 }
