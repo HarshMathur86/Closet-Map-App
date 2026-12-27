@@ -12,7 +12,7 @@ ClosetMap is a comprehensive mobile application designed to help you organize an
 
 ## Version Information
 
-**Current Release:** v1.4.6
+**Current Release:** v1.4.7
 **Release Date:** 2026-10-29
 
 ### Release Notes — v1.4.6
