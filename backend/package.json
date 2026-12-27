@@ -1,6 +1,6 @@
 {
   "name": "closetmap-backend",
-  "version": "1.4.6",
+  "version": "1.4.7",
   "description": "Backend for Clothes Inventory & Bag Tracking App",
   "main": "server.js",
   "bin": {
