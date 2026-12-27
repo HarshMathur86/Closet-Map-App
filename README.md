@@ -13,12 +13,28 @@ ClosetMap is a comprehensive mobile application designed to help you organize an
 ## Version Information
 
 **Current Release:** v1.4.7
-**Release Date:** 2026-10-29
+**Release Date:** 2026-12-27
 
-### Release Notes — v1.4.6
-This release updates the project version to v1.4.5 across both the frontend and backend, resolves frontend and backend npm vulnerabilities, and fixes Expo SDK package version compatibility issues.
+### Release Notes — v1.4.7
+This release bumps the project version to v1.4.7 across both the frontend and backend, resolves all npm security vulnerabilities across `mobile` and `backend`, hardens install scripts, and updates backend deployment configuration.
 
 ---
+
+#### 🔒 Security
+- **Mobile Vulnerability Remediation:** Resolved all npm vulnerabilities in `mobile/` (including `shell-quote`, `@xmldom/xmldom`, `compression`, `follow-redirects`, `node-forge`, `source-map-js`, `brace-expansion`, `@grpc/grpc-js`, `decode-uri-component`, `zod`, `minimatch`, and `glob`) via `npm audit fix` and dependency overrides in `mobile/package.json`. Added a `patch-package` fix (`mobile/patches/deepmerge+4.3.1.patch`) applied on `postinstall` to block prototype poisoning in `deepmerge@4.3.1`.
+- **Backend Dependency Upgrades:** Upgraded `mongoose` to `^9.13.6` (updating the underlying `mongodb` driver) and scoped `minimatch@^11.0.27` to `nodemon` so `swagger-jsdoc` (`glob@7.1.6`) continues resolving `minimatch@3.1.5` cleanly. Both `mobile/` and `backend/` now report **0 vulnerabilities** on `npm audit`.
+- **Install Script Hardening:** Configured `allowScripts` in `backend/package.json` and `mobile/package.json` to deny unnecessary lifecycle scripts (`@firebase/util`, `protobufjs`, `fsevents`, and `@scarf/scarf`).
+
+#### ⚙️ Maintenance & Tooling
+- **Executable Backend Entrypoint:** Added `#!/usr/bin/env node` shebang and executable permissions to `backend/server.js`, along with a `"bin"` entry (`closetmap-backend`) in `backend/package.json`.
+- **Node.js Engine Pinning:** Added `"engines": { "node": "26.13.0" }` to `backend/package.json` for consistent cloud deployments.
+
+---
+
+<details>
+<summary><strong>Previous Release — v1.4.6 (2026-10-29)</strong></summary>
+
+This release updates the project version to v1.4.5 across both the frontend and backend, resolves frontend and backend npm vulnerabilities, and fixes Expo SDK package version compatibility issues.
 
 #### 🔒 Security
 - **Frontend Vulnerability Remediation:** Addressed high-severity npm vulnerabilities in the mobile project (including the security flaw in the transient dependency `image-size` used by Metro) by applying an override in `mobile/package.json` (resolving to `npm:image-size-next@^2.1.1`).
@@ -26,6 +42,8 @@ This release updates the project version to v1.4.5 across both the frontend and 
 
 #### ⚙️ Maintenance & Tooling
 - **Expo SDK Compatibility Fixes:** Resolved package mismatch errors flagged by `expo-doctor` by upgrading dependencies (including `expo`, `expo-camera`, `expo-dev-client`, `expo-image-picker`, `expo-linear-gradient`, `expo-linking`, `expo-navigation-bar`, `expo-router`, `expo-sharing`, and `react-native`) to compatible versions required by Expo SDK 55.
+
+</details>
 
 ---
 
